@@ -4,6 +4,7 @@ import { FormikProvider, useFormik } from 'formik'
 import { useEffect, useRef, useState } from 'react'
 import * as Yup from 'yup'
 import Academy from './Academy'
+import Partnerships from './Partnerships'
 import FadeIn from './components/animations/FadeIn'
 import commercialMediationImage from './assets/commercial-mediation-meeting.jpeg'
 import corporateConsultancyImage from './assets/corporate-consultancy-meeting.jpeg'
@@ -19,7 +20,7 @@ import virtualMediationImage from './assets/virtual-mediation-consultation.jpeg'
 import './App.css'
 
 const currentYear = new Date().getFullYear()
-type AppPage = 'home' | 'academy' | 'enquiries' | 'consultancy' | 'property'
+type AppPage = 'home' | 'academy' | 'enquiries' | 'consultancy' | 'property' | 'partnerships'
 
 type DisputeCategoryChoice =
   | 'LAND_PROPERTY'
@@ -2165,6 +2166,9 @@ function HomePage({
               <button type="button" onClick={() => onNavigate('consultancy')}>
                 Consultancy enquiry
               </button>
+              <button type="button" onClick={() => onNavigate('partnerships')}>
+                Partnerships
+              </button>
               <button type="button" onClick={() => onNavigate('academy')}>
                 Kestone Academy
               </button>
@@ -2302,6 +2306,14 @@ function App() {
           </button>
           <button
             type="button"
+            className={activePage === 'partnerships' ? 'is-active' : ''}
+            aria-current={activePage === 'partnerships' ? 'page' : undefined}
+            onClick={() => navigateTo('partnerships')}
+          >
+            Partnerships
+          </button>
+          <button
+            type="button"
             className={activePage === 'academy' ? 'is-active' : ''}
             aria-current={activePage === 'academy' ? 'page' : undefined}
             onClick={() => navigateTo('academy')}
@@ -2333,6 +2345,9 @@ function App() {
         {activePage === 'consultancy' && <ConsultancyEnquiries />}
         {activePage === 'property' && (
           <PropertyPracticeArea onNavigate={setActivePage} />
+        )}
+        {activePage === 'partnerships' && (
+          <Partnerships onNavigate={(page) => setActivePage(page)} />
         )}
       </div>
     </LazyMotion>
