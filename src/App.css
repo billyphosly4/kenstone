@@ -3158,6 +3158,23 @@
   color: #e4ca70;
 }
 
+.footer-grid > div > p > button {
+  background: transparent;
+  border: 0;
+  color: #e4ca70;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: rgb(228 202 112 / 45%);
+  text-underline-offset: 3px;
+}
+
+.footer-grid > div > p > button:hover {
+  color: #f0d98a;
+  text-decoration-color: currentColor;
+}
+
 .footer-contact-button {
   background: transparent;
   border: 1px solid #c5a059;
